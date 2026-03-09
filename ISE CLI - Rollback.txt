@@ -1,0 +1,5 @@
+interface range Gi1/0/1 - 48
+ authentication port-control force-unauthorized
+ no ip access-group PRE-AUTH in
+ no authentication violation restrict
+ default interface range Gi1/0/1 - 48

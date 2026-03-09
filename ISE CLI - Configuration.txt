@@ -1,0 +1,34 @@
+! Enable AAA
+aaa new-model
+
+! Use ISE for 802.1X/MAB authorization and accounting
+aaa authentication dot1x default group radius
+aaa authorization network default group radius
+aaa accounting update periodic 15
+aaa accounting dot1x default start-stop group radius
+
+! Define your ISE RADIUS servers (IOS-XE style)
+radius server ISE-PSN1
+ address ipv4 10.10.10.11 auth-port 1812 acct-port 1813
+ key 0 YOUR-SHARED-SECRET
+ radius-server vsa send accounting
+ radius-server vsa send authentication
+radius server ISE-PSN2
+ address ipv4 10.10.10.12 auth-port 1812 acct-port 1813
+ key 0 YOUR-SHARED-SECRET
+ 
+! Group them
+aaa group server radius ISE-GROUP
+ server name ISE-PSN1
+ server name ISE-PSN2
+ 
+! Make the default RADIUS group ISE
+radius server ISE-PSN1
+
+! Use mgmt SVI to source RADIUS
+ip radius source-interface Vlan10
+aaa server radius dynamic-author
+ client 10.10.10.11 server-key YOUR-SHARED-SECRET
+ client 10.10.10.12 server-key YOUR-SHARED-SECRET
+ auth-type any
+ ignore session-key

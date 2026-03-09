@@ -1,0 +1,15 @@
+macro name DOT1X-CLOSED
+ switchport mode access
+ switchport voice vlan 20
+ authentication control-direction in
+ authentication periodic
+ authentication timer reauthenticate 10800
+ authentication timer inactivity 1200
+ authentication order mab dot1x
+ authentication priority dot1x mab
+ authentication port-control auto
+ mab
+ dot1x pae authenticator
+ ip device tracking
+ spanning-tree portfast
+ spanning-tree bpduguard enable
